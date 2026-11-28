@@ -31,6 +31,19 @@
                 <li class="nav-item">
                     <a class="nav-link nav-link-custom {{ 'active' if 'about' in request.endpoint }}" href="{{ url_for('main.about') }}">About Us</a>
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom {{ 'active' if 'about' in request.endpoint }}" href="{{ url_for('main.about') }}">About Us</a>
+</li>
+
+{% if current_user.is_authenticated and current_user.is_admin %}
+    <li class="nav-item">
+        <a class="nav-link nav-link-custom {{ 'active' if request.endpoint == 'admin.index' }}" href="{{ url_for('admin.index') }}">
+            <i data-lucide="shield" style="width: 16px; height: 16px;"></i>
+            Admin Portal
+        </a>
+    </li>
+{% endif %}
             </ul>
 
             <!-- Right-hand side Auth / Navigation -->
